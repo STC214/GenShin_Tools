@@ -76,7 +76,7 @@
 交付物：
 
 - 重构路线、范围矩阵、稳定性清单和上游同步方案。
-- `upstream.lock.json` 锁定参考仓库、分支、提交和范围策略。
+- `config/upstream.lock.json` 锁定参考仓库、分支、提交和范围策略。
 - 本文档固定后续实施顺序。
 
 退出条件：
@@ -342,7 +342,7 @@
 
 - 本程序 SemVer、签名更新清单、SHA-256、下载、替换 helper 和回滚。
 - `scripts/upstream-check.ps1` 或等价 Go 工具。
-- 读取 `upstream.lock.json`，比较 base/head 提交和变更文件。
+- 读取 `config/upstream.lock.json`，比较 base/head 提交和变更文件。
 - 生成 `in_scope`、`excluded`、`review_required`、`dependency_risk` 报告。
 - 只有人工审计并关联实现/测试后才能更新上游基线。
 - 上游二进制、API、schema、许可证和注入变更必须人工复核。

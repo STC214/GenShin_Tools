@@ -23,7 +23,7 @@ type iconImage struct {
 }
 
 func main() {
-	source := flag.String("source", "01.png", "source artwork path")
+	source := flag.String("source", filepath.FromSlash("assets/app-icon-source.png"), "source artwork path")
 	preview := flag.String("preview", filepath.FromSlash("assets/app-icon.png"), "square PNG preview path")
 	output := flag.String("output", filepath.FromSlash("assets/app.ico"), "output ICO path")
 	flag.Parse()

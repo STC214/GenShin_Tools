@@ -9,7 +9,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot 'environment.ps1')
-if (-not $Version) { $Version = (Get-Content -LiteralPath (Join-Path $ProjectRoot 'VERSION') -Raw -Encoding UTF8).Trim() }
+if (-not $Version) { $Version = (Get-Content -LiteralPath (Join-Path $ProjectRoot 'config\VERSION') -Raw -Encoding UTF8).Trim() }
 if (-not $Archive) { $Archive = Join-Path $ProjectRoot "artifacts\release\GenshinTools-$Version-windows-amd64-portable.zip" }
 
 $EnvironmentNames = @('GOCACHE', 'GOTMPDIR')

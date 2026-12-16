@@ -27,7 +27,7 @@ func main() {
 }
 
 func run(root, apiBase string, updateBaseline bool, dispositionPath string) error {
-	lockPath := filepath.Join(root, "upstream.lock.json")
+	lockPath := filepath.Join(root, "config", "upstream.lock.json")
 	lockFile, err := os.Open(lockPath)
 	if err != nil {
 		return err

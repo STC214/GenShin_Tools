@@ -18,7 +18,7 @@ $EnvironmentNames = @(
     'GENSHINTOOLS_S05_RESULT', 'GENSHINTOOLS_S05_SLEEP_MS', 'GENSHINTOOLS_S05_EXIT_CODE'
 )
 $PreviousEnvironment = Save-ProcessEnvironment -Names $EnvironmentNames
-$VersionFile = Join-Path $ProjectRoot 'VERSION'
+$VersionFile = Join-Path $ProjectRoot 'config\VERSION'
 if (-not $BuildTimeUtc) {
     if ($env:SOURCE_DATE_EPOCH) {
         $BuildTimeUtc = [DateTimeOffset]::FromUnixTimeSeconds([long]$env:SOURCE_DATE_EPOCH).UtcDateTime.ToString('yyyy-MM-ddTHH:mm:ssZ')

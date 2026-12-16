@@ -18,7 +18,7 @@ S12 包含两套互不授权的能力：
 ### S12.1 只读上游差异工具
 
 - 新增 Go 命令和 `scripts/upstream-check.ps1` 包装器。
-- 严格解析 `upstream.lock.json`，固定 owner/name/branch/base SHA。
+- 严格解析 `config/upstream.lock.json`，固定 owner/name/branch/base SHA。
 - 通过 GitHub REST API 获取 head、compare、commit 和文件元数据；设置超时、响应大小上限和明确 User-Agent。
 - 在本地 fixture 中覆盖 `in_scope`、`excluded`、`review_required`、`dependency_risk`。
 - 报告写到新的时间戳目录；网络失败、限流、分页不完整或 schema 异常时不写基线。
@@ -125,7 +125,7 @@ artifacts/upstream-check/<base-short>_<head-short>/
 ## 7. 测试与退出门禁
 
 - fixture 下报告分类、排序和内容哈希确定；网络错误、403/429、截断分页和 schema 变化失败关闭。
-- 未处置或处置报告不匹配时拒绝提升基线；任何失败不改变 `upstream.lock.json`。
+- 未处置或处置报告不匹配时拒绝提升基线；任何失败不改变 `config/upstream.lock.json`。
 - 更新清单未知字段、错误签名、错误 key、降级、过期/不兼容、错误长度和哈希全部拒绝。
 - ZIP 路径逃逸、链接、重复文件、膨胀和未声明文件全部拒绝。
 - 替换任一步故障、helper 被杀和模拟未完成 phase 均能恢复旧版本；恢复逻辑幂等。

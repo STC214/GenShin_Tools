@@ -4,7 +4,7 @@
 
 自动对照的目标是“及时发现并可审计地分类上游变化”，不是自动复制 C# 代码、自动打开新功能或自动更新注入二进制。
 
-本项目以 `upstream.lock.json` 保存最近一次审计基线。首次基线为：
+本项目以 `config/upstream.lock.json` 保存最近一次审计基线。首次基线为：
 
 - 仓库：`FufuLauncher/FufuLauncher`
 - 分支：`master`
@@ -23,7 +23,7 @@ Phase 7 实现以下命令；Phase 1 可先实现只读最小版本：
 
 脚本/内部 Go 工具执行：
 
-1. 读取 `upstream.lock.json`，验证仓库和基线提交。
+1. 读取 `config/upstream.lock.json`，验证仓库和基线提交。
 2. 通过 GitHub API 获取 `master` 最新提交；不要求本机安装完整上游工具链。
 3. 获取 `base...head` 提交、文件列表和补丁元数据。
 4. 按路径、符号和资源键生成模块级变更，不做脆弱的纯文件名判断。

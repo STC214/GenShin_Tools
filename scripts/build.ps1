@@ -12,7 +12,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
-$VersionFile = Join-Path $ProjectRoot 'VERSION'
+$VersionFile = Join-Path $ProjectRoot 'config\VERSION'
 $DistDir = Join-Path $ProjectRoot 'dist'
 $BuildDir = Join-Path $ProjectRoot 'build'
 $GoCache = Join-Path $ProjectRoot '.cache\go-build'
@@ -244,9 +244,9 @@ END
     foreach ($directory in @('logs', 'cache', 'staging', 'injection', 'injection\modules', 'plugins', 'plugins\versions', 'plugins\staging', 'updates', 'updates\versions', 'updates\backups', 'updates\downloads', 'updates\runner')) {
         New-Item -ItemType Directory -Force -Path (Join-Path $DistDir "data\$directory") | Out-Null
     }
-    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'THIRD_PARTY_NOTICES.md') -Destination $DistDir -Force
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs\THIRD_PARTY_NOTICES.md') -Destination $DistDir -Force
     Copy-Item -LiteralPath (Join-Path $ProjectRoot 'LICENSE') -Destination $DistDir -Force
-    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'LICENSE_POLICY.md') -Destination $DistDir -Force
+    Copy-Item -LiteralPath (Join-Path $ProjectRoot 'docs\LICENSE_POLICY.md') -Destination $DistDir -Force
     Copy-Item -LiteralPath (Join-Path $ProjectRoot 'LICENSES') -Destination $DistDir -Recurse -Force
     $BundledAHKRuntime = Join-Path $BundledAHKRoot 'AHK_F.exe'
     $BundledAHKSource = Join-Path $BundledAHKRoot 'AutoHotkey-v1.0.48.05-source.zip'

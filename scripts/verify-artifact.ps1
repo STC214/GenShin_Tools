@@ -9,7 +9,7 @@ Set-StrictMode -Version Latest
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 if (-not $Version) {
-    $Version = (Get-Content -LiteralPath (Join-Path $ProjectRoot 'VERSION') -Raw -Encoding UTF8).Trim()
+    $Version = (Get-Content -LiteralPath (Join-Path $ProjectRoot 'config\VERSION') -Raw -Encoding UTF8).Trim()
 }
 if (-not $DistDirectory) {
     $DistDirectory = Join-Path $ProjectRoot 'dist'

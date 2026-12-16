@@ -8,9 +8,11 @@
 
 从 1.7.1 起，主插件配置中的所有 `key` 字段显示并接受按键名称（例如 `F10`、`Insert`、`Space`），保存时自动转换为插件原有数字键码。数字行、小键盘和左右修饰键保持不同身份；无效输入或保存失败会恢复原值，已有 INI 无需迁移。
 
+已对照 FufuLauncher `1.7.2.2` 至 `1.7.3.0` 的非插件改动，未发现本项目必须同步的变更，因此不调整本地功能或版本号。当前已记录的游戏适配基线仍是原神 `7.2`；`7.3` 的游戏识别与纯净启动尚待实测。
+
 ## 许可证
 
-本项目原创代码与文档采用 [MIT License](LICENSE)。第三方依赖、FufuLauncher、商店插件和按需下载的二进制仍分别受其自身许可证约束，详见 [LICENSE_POLICY.md](LICENSE_POLICY.md) 与 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+本项目原创代码与文档采用 [MIT License](LICENSE)。第三方依赖、FufuLauncher、商店插件和按需下载的二进制仍分别受其自身许可证约束，详见[许可政策](docs/LICENSE_POLICY.md)与[第三方声明](docs/THIRD_PARTY_NOTICES.md)。
 
 从 1.1.0 起主程序请求管理员权限，以便与游戏和输入工具保持相同完整性级别。Windows 会在主程序启动时显示一次 UAC。
 点击“纯净启动”或“注入启动”后，启动器保持当前窗口状态，不会因游戏进程进入 Running 而隐藏到系统托盘或退出。
@@ -46,7 +48,7 @@
 
 ### 构建便携包
 
-构建、校验并生成当前 `VERSION` 对应的 Windows x64 便携 ZIP：
+在仓库根目录构建、校验并生成 [config/VERSION](config/VERSION) 对应的 Windows x64 便携 ZIP：
 
 ```powershell
 ./scripts/test.ps1
@@ -58,6 +60,15 @@
 默认输出为 `artifacts/release/GenshinTools-<VERSION>-windows-amd64-portable.zip`，同时生成 SHA-256 校验文件。压缩包可解压到普通可写目录中使用；运行时配置、日志、缓存及模块数据保存在主程序同级的 `data/` 目录。完整工具链与发布规则见 [构建与验证](docs/build.md)。
 
 当前版本便携包输出名为 `GenshinTools-1.7.1-windows-amd64-portable.zip`，生成后 SHA-256 见同目录的 `.zip.sha256` 文件；包内 `release.json` 记录各产品文件的大小与校验值。
+
+## 仓库目录
+
+- `cmd/`、`internal/`、`tools/`：程序入口、内部实现与维护工具。
+- `assets/`：应用清单和图标源图；`config/`：产品版本与上游审计基线。
+- `docs/`、`LICENSES/`：项目文档、许可政策、第三方声明与许可原文。
+- `scripts/`：构建、测试和打包；`artifacts/release/`：本地生成的便携包。
+
+`go.mod` 和 `go.sum` 留在根目录，便于直接运行 `go test ./...`。仓库整理不改变便携包内的文件路径。
 
 ## FufuLauncher 致敬与引用
 
@@ -84,7 +95,7 @@
 - [上游自动对照方案](docs/upstream-sync-plan.md)
 - [2026-09-24 FuFuPlugin 1.7.0 聚焦采用记录](docs/upstream-adoption-2026-09-24.md)
 - [2026-11-05 FufuLauncher 1.7.2.2 / 游戏 7.2 适配记录](docs/upstream-adoption-2026-11-05.md)
-- [上游基线锁定文件](upstream.lock.json)
+- [上游基线锁定文件](config/upstream.lock.json)
 - [构建与验证](docs/build.md)
 - [S01 验收记录](docs/s01-verification.md)
 - [S02 验收记录](docs/s02-verification.md)
